@@ -1,0 +1,945 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shivai Nimbalkar - Computer Engineering Student Portfolio">
+<title>Shivai Nimbalkar | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== CSS VARIABLES ===== */
+
+:root {
+    --primary: #800020;
+    --secondary: #DCEEFF;
+    --background: #F4F9FF;
+    --surface: #FFFFFF;
+    --text: #252D3A;
+    --muted: #687586;
+    --border: #D5E5F3;
+    --shadow: 0 12px 35px rgba(128,0,32,0.10);
+}
+
+body.dark {
+    --primary: #D78AA4;
+    --secondary: #B9DCFA;
+    --background: #171C28;
+    --surface: #222B3A;
+    --text: #F4F7FC;
+    --muted: #B7C4D5;
+    --border: #39485D;
+    --shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+/* ===== RESET ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: .3s;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.section-title span {
+    color: var(--primary);
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* ===== NAVBAR ===== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.theme-btn {
+    background: var(--secondary);
+    border: none;
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg,#F4F9FF,#DCEEFF);
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.tag {
+    display: inline-block;
+    color: #800020;
+    background: #DCEEFF;
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px,6vw,65px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #800020;
+}
+
+.hero-content p {
+    color: #596779;
+    margin: 22px 0 30px;
+    max-width: 540px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 9px;
+    background: #800020;
+    color: white;
+    font-weight: 600;
+    transition: .3s;
+    border: 2px solid #800020;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #800020;
+    margin-left: 10px;
+}
+
+.hero-card {
+    background: white;
+    border: 1px solid #D5E5F3;
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    animation: float 4s ease-in-out infinite;
+}
+
+.avatar {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    margin: auto auto 20px;
+    background: linear-gradient(135deg,#800020,#B65D7A);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 60px;
+    font-weight: 800;
+}
+
+.hero-card h3 {
+    font-size: 23px;
+    color: #252D3A;
+}
+
+.hero-card p {
+    color: #687586;
+    font-size: 13px;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* ===== ABOUT ===== */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-box {
+    background: var(--surface);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.about-box h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.about-box p {
+    color: var(--muted);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.stat {
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--secondary);
+    text-align: center;
+}
+
+.stat h3 {
+    font-size: 27px;
+    color: var(--primary);
+}
+
+.stat p {
+    font-size: 12px;
+    color: #39485D;
+}
+
+/* ===== SKILLS ===== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    padding: 30px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    text-align: center;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.skill-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ===== PROJECTS ===== */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.project-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.project-banner {
+    height: 175px;
+    background: linear-gradient(135deg,#800020,#B65D7A);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 55px;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.project-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--secondary);
+    color: #800020;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 4px;
+}
+
+/* ===== EDUCATION ===== */
+
+.education-box {
+    max-width: 700px;
+    margin: auto;
+    background: var(--surface);
+    padding: 30px;
+    border-left: 5px solid var(--primary);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.education-box p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* ===== CONTACT ===== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 30px;
+}
+
+.contact-info,
+.contact-form {
+    background: var(--surface);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.contact-info p {
+    color: var(--muted);
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary);
+}
+
+.contact-form textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.contact-form button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.socials {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ===== DARK MODE ===== */
+
+body.dark .hero {
+    background: linear-gradient(120deg,#222B3A,#303E53);
+}
+
+body.dark .hero-card {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+body.dark .hero-card h3 {
+    color: var(--text);
+}
+
+body.dark .hero-card p,
+body.dark .hero-content p {
+    color: var(--muted);
+}
+
+body.dark .hero h1 span {
+    color: var(--primary);
+}
+
+body.dark .btn-outline {
+    color: var(--primary);
+}
+
+body.dark .stat p {
+    color: #252D3A;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media(max-width:850px) {
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .contact-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-card {
+        max-width: 380px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+    }
+
+    .skill-card {
+        padding: 20px 10px;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+
+@media(max-width:380px) {
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        padding: 11px 16px;
+        font-size: 13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<nav class="container">
+
+    <a href="#home" class="logo">Shivai.</a>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+            <button class="theme-btn" id="themeToggle"
+            aria-label="Toggle dark mode">🌙</button>
+        </li>
+    </ul>
+
+</nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+    <div class="hero-content">
+
+        <span class="tag">WELCOME TO MY PORTFOLIO ✨</span>
+
+        <h1>Hello, I'm <span>Shivai Nimbalkar</span></h1>
+
+        <h3>Computer Engineering Student</h3>
+
+        <p>
+            I am a passionate Computer Engineering student
+            who loves learning new technologies, solving
+            problems and building creative digital experiences.
+        </p>
+
+        <a href="#projects" class="btn">Explore My Work ↗</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+
+    </div>
+
+    <div class="hero-card">
+
+        <div class="avatar">SN</div>
+
+        <h3>Shivai Nimbalkar</h3>
+
+        <p>Future Software Developer 💙</p>
+        <p>Creative Thinker | Tech Enthusiast</p>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+<div class="container">
+
+    <div class="section-title">
+        <h2>About <span>Me</span></h2>
+        <p>Get to know me better</p>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-box">
+
+            <h3>My Introduction</h3>
+
+            <p>
+                I am currently pursuing my second year of
+                Computer Engineering at Sandip Institute of
+                Technology and Research Centre, Nashik.
+
+                I enjoy exploring programming, web development
+                and modern technologies.
+
+                My goal is to improve my technical skills,
+                gain practical experience and become a
+                successful software developer.
+            </p>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>02+</h3>
+                <p>Year of Engineering</p>
+            </div>
+
+            <div class="stat">
+                <h3>03+</h3>
+                <p>Programming Skills</p>
+            </div>
+
+            <div class="stat">
+                <h3>100%</h3>
+                <p>Learning Mindset</p>
+            </div>
+
+            <div class="stat">
+                <h3>∞</h3>
+                <p>Curiosity</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- SKILLS SECTION -->
+
+<section id="skills">
+<div class="container">
+
+    <div class="section-title">
+        <h2>My <span>Skills</span></h2>
+        <p>Technologies I am learning and working with</p>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>C Programming</h3>
+            <p>Programming fundamentals and logic building.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🐍</div>
+            <h3>Python</h3>
+            <p>Learning programming and problem solving.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML5</h3>
+            <p>Creating structured and accessible websites.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS3</h3>
+            <p>Designing attractive responsive interfaces.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Exploring interactive web development.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🛠️</div>
+            <h3>GitHub & VS Code</h3>
+            <p>Building and managing development projects.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+<div class="container">
+
+    <div class="section-title">
+        <h2>My <span>Projects</span></h2>
+        <p>Some of my learning and development work</p>
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+
+            <div class="project-banner">🌐</div>
+
+            <div class="project-info">
+
+                <h3>Personal Portfolio Website</h3>
+
+                <p>
+                    A personal portfolio website showcasing my
+                    education, skills, projects and contact details.
+                </p>
+
+                <span class="project-tag">HTML5</span>
+                <span class="project-tag">CSS3</span>
+                <span class="project-tag">JavaScript</span>
+
+            </div>
+        </div>
+
+        <div class="project-card">
+
+            <div class="project-banner">💡</div>
+
+            <div class="project-info">
+
+                <h3>Responsive Web Design</h3>
+
+                <p>
+                    A modern responsive website built using
+                    CSS Grid, Flexbox and media queries.
+                </p>
+
+                <span class="project-tag">CSS Grid</span>
+                <span class="project-tag">Flexbox</span>
+                <span class="project-tag">Responsive Design</span>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- EDUCATION SECTION -->
+
+<section id="education">
+<div class="container">
+
+    <div class="section-title">
+        <h2>My <span>Education</span></h2>
+        <p>My academic journey</p>
+    </div>
+
+    <div class="education-box">
+
+        <h3>🎓 Computer Engineering</h3>
+
+        <p>Sandip Institute of Technology and Research Centre, Nashik</p>
+
+        <p>Currently pursuing Second Year (SY)</p>
+
+        <p>Focus: Programming, Web Development and Computer Science.</p>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+<div class="container">
+
+    <div class="section-title">
+        <h2>Contact <span>Me</span></h2>
+        <p>Let's connect and create something amazing!</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <h3>Let's Talk 💙</h3>
+
+            <p>📧 shivairajenimbalkar06@gmail.com</p>
+
+            <p>📍 Nashik, Maharashtra, India</p>
+
+            <p>💼 Open to learning and internship opportunities.</p>
+
+            <div class="socials">
+
+                <a href="https://www.linkedin.com/in/shivai-nimbalkar-46649a384/"
+                target="_blank" rel="noopener">LinkedIn ↗</a>
+
+                <a href="https://github.com/"
+                target="_blank" rel="noopener">GitHub ↗</a>
+
+            </div>
+
+        </div>
+
+        <form class="contact-form" id="contactForm">
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <input type="text" placeholder="Subject" required>
+
+            <textarea placeholder="Write your message..." required></textarea>
+
+            <button type="submit" class="btn">
+                Send Message ↗
+            </button>
+
+        </form>
+
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>Designed & Built with 💙 by Shivai Nimbalkar</p>
+
+    <p>© 2026 All Rights Reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// DARK MODE TOGGLE
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark");
+
+    themeToggle.textContent =
+    document.body.classList.contains("dark") ? "☀️" : "🌙";
+
+});
+
+// CONTACT FORM DEMO
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Thank you! Your message form is working.");
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
